@@ -328,70 +328,78 @@ export function DailyForecast({
                 type="button"
                 aria-expanded={expanded}
                 onClick={() => setOpen(expanded ? null : r.date)}
-                aria-label={[
-                  r.label,
-                  t("purata IPU {ipu}", { ipu: r.average }),
-                  conditionLabel,
-                  max !== null && min !== null ? `${max}° / ${min}°` : null,
-                  w?.humidity != null
-                    ? t("kelembapan {n}%", { n: w.humidity })
-                    : null,
-                  w?.windMax != null
-                    ? t("angin {n} km/j", { n: w.windMax })
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}
                 className={`${DAY_COLS} min-h-13 w-full px-3 text-left text-[13px]`}
               >
-                <span className="truncate text-sm font-bold">{r.label}</span>
-                <IpuChip ipu={r.average} />
-                <span className="flex justify-center">
-                  {metSummary ? (
-                    <MetIcon kind={metSummary.kind} size={20} />
-                  ) : loadingWeather ? (
-                    <Bone className="mx-auto h-4 w-5" />
-                  ) : look ? (
-                    <look.icon
-                      aria-hidden="true"
-                      size={20}
-                      weight="duotone"
-                      color={look.color}
-                    />
-                  ) : (
-                    "–"
-                  )}
+                {/* Nama boleh capai daripada kandungan (bermula dengan label hari yang
+                    kelihatan), bukan aria-label, supaya selaras dengan teks paparan
+                    (WCAG 2.5.3, axe label-content-name-mismatch). Lajur grid kekal
+                    kerana pembalut `contents` tidak menjana kotak. */}
+                <span className="sr-only">
+                  {[
+                    r.label,
+                    t("purata IPU {ipu}", { ipu: r.average }),
+                    conditionLabel,
+                    max !== null && min !== null ? `${max}° / ${min}°` : null,
+                    w?.humidity != null
+                      ? t("kelembapan {n}%", { n: w.humidity })
+                      : null,
+                    w?.windMax != null
+                      ? t("angin {n} km/j", { n: w.windMax })
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
                 </span>
-                <span className="text-center whitespace-nowrap tabular-nums">
-                  {max !== null && min !== null ? (
-                    <>
-                      <b>{max}°</b>
-                      <span className="text-muted">/{min}°</span>
-                    </>
-                  ) : loadingWeather ? (
-                    <Bone className="mx-auto h-3.5 w-12" />
-                  ) : (
-                    "–"
-                  )}
-                </span>
-                <span className="text-center tabular-nums">
-                  {loadingWeather ? (
-                    <Bone className="mx-auto h-3.5 w-6" />
-                  ) : w?.humidity != null ? (
-                    `${w.humidity}%`
-                  ) : (
-                    "–"
-                  )}
-                </span>
-                <span className="text-muted flex items-center justify-end gap-0.5 text-xs whitespace-nowrap tabular-nums">
-                  {loadingWeather ? (
-                    <Bone className="h-3.5 w-8" />
-                  ) : (
-                    <>
-                      {w?.windDir != null && <WindArrow from={w.windDir} />}
-                      {w?.windMax ?? "–"}
-                    </>
-                  )}
+                <span aria-hidden="true" className="contents">
+                  <span className="truncate text-sm font-bold">{r.label}</span>
+                  <IpuChip ipu={r.average} />
+                  <span className="flex justify-center">
+                    {metSummary ? (
+                      <MetIcon kind={metSummary.kind} size={20} />
+                    ) : loadingWeather ? (
+                      <Bone className="mx-auto h-4 w-5" />
+                    ) : look ? (
+                      <look.icon
+                        aria-hidden="true"
+                        size={20}
+                        weight="duotone"
+                        color={look.color}
+                      />
+                    ) : (
+                      "–"
+                    )}
+                  </span>
+                  <span className="text-center whitespace-nowrap tabular-nums">
+                    {max !== null && min !== null ? (
+                      <>
+                        <b>{max}°</b>
+                        <span className="text-muted">/{min}°</span>
+                      </>
+                    ) : loadingWeather ? (
+                      <Bone className="mx-auto h-3.5 w-12" />
+                    ) : (
+                      "–"
+                    )}
+                  </span>
+                  <span className="text-center tabular-nums">
+                    {loadingWeather ? (
+                      <Bone className="mx-auto h-3.5 w-6" />
+                    ) : w?.humidity != null ? (
+                      `${w.humidity}%`
+                    ) : (
+                      "–"
+                    )}
+                  </span>
+                  <span className="text-muted flex items-center justify-end gap-0.5 text-xs whitespace-nowrap tabular-nums">
+                    {loadingWeather ? (
+                      <Bone className="h-3.5 w-8" />
+                    ) : (
+                      <>
+                        {w?.windDir != null && <WindArrow from={w.windDir} />}
+                        {w?.windMax ?? "–"}
+                      </>
+                    )}
+                  </span>
                 </span>
               </button>
               {expanded && (
