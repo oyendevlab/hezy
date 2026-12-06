@@ -701,13 +701,15 @@ export function StationMap() {
               type="button"
               onClick={() => setLayersOpen(true)}
               aria-haspopup="dialog"
-              aria-label={t("Lapisan peta, {count} aktif", {
-                count: activeLayers,
-              })}
               className="bg-page/95 text-ink pointer-events-auto flex min-h-11 items-center gap-2 rounded-full pr-3 pl-3.5 text-sm font-bold shadow-[0_1px_6px_rgb(0_0_0/0.18)]"
             >
               <StackSimple aria-hidden="true" size={18} weight="bold" />
               {t("Lapisan")}
+              {/* Nama boleh capai bermula dengan teks yang kelihatan (WCAG 2.5.3). */}
+              <span className="sr-only">
+                {" "}
+                {t("peta, {count} aktif", { count: activeLayers })}
+              </span>
               <span
                 aria-hidden="true"
                 className="bg-ink text-page flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px]"

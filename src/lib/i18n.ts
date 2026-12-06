@@ -796,6 +796,7 @@ const EN: Record<string, string> = {
   // v0.7.7: Lokasi
   Lapisan: "Layers",
   "Lapisan peta, {count} aktif": "Map layers, {count} on",
+  "peta, {count} aktif": "map, {count} on",
   "Tentang lapisan peta": "About map layers",
   "Kebakaran dikesan satelit · 2 hari": "Fires detected by satellite · 2 days",
   "Pin bergaris putus · skala AQI AS": "Dashed pins · US AQI scale",

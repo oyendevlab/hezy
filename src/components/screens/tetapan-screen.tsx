@@ -340,14 +340,13 @@ function ProfileSection({ prefs }: { prefs: Prefs }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          aria-label={t("Profil kesihatan: {profile}", {
-            profile: t(current.label),
-          })}
           className="flex min-h-15 w-full items-center gap-3 py-2 text-left"
         >
           <IconBox icon={meta.icon} tone={meta.tone} />
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-bold">
+              {/* Konteks untuk pembaca skrin; nama tetap mengandungi teks yang kelihatan (WCAG 2.5.3). */}
+              <span className="sr-only">{t("Profil kesihatan")}: </span>
               {t(current.label)}
             </span>
             <span className="text-muted block text-xs">{t(meta.desc)}</span>
