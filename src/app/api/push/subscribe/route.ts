@@ -1,3 +1,4 @@
+import { PUSH_PAUSED, PUSH_PAUSED_RESPONSE } from "@/lib/push-paused";
 import { mergeRecord } from "@/lib/push-record";
 import { readRecord, saveRecord } from "@/lib/push-store";
 import { parseSubscribeBody } from "@/lib/push-validate";
@@ -16,6 +17,9 @@ const allowWrite = createWindowLimiter(20);
 export async function POST(request: Request) {
   if (isCrossSite(request)) {
     return Response.json({ error: "Tidak dibenarkan." }, { status: 403 });
+  }
+  if (PUSH_PAUSED) {
+    return Response.json(PUSH_PAUSED_RESPONSE, { status: 503 });
   }
   const body = await readJsonBody(request, MAX_BODY_BYTES);
   if (!body.ok) {

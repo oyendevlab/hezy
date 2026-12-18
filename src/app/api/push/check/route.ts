@@ -16,6 +16,7 @@ import {
 } from "@/lib/push-store";
 import { isPushServiceEndpoint } from "@/lib/push-validate";
 import { localHourKey, type Reading } from "@/lib/reading";
+import { PUSH_PAUSED } from "@/lib/push-paused";
 import { isCronAuthorized } from "@/lib/request-guard";
 import { WebPushError, webpush } from "@/lib/web-push";
 
@@ -40,6 +41,7 @@ export async function GET(request: Request) {
   if (!isCronAuthorized(request.headers.get("authorization"), secret)) {
     return Response.json({ error: "Tidak dibenarkan." }, { status: 401 });
   }
+  if (PUSH_PAUSED) return Response.json({ paused: true });
 
   const now = new Date();
   const force = new URL(request.url).searchParams.get("force") === "1";
