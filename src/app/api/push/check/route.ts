@@ -20,7 +20,7 @@ import { isCronAuthorized } from "@/lib/request-guard";
 import { WebPushError, webpush } from "@/lib/web-push";
 
 /**
- * GET /api/push/check — Vercel Cron setiap 15 minit (v0.8.14; Authorization: Bearer CRON_SECRET).
+ * GET /api/push/check — Vercel Cron sekali sehari 23:00 UTC = 07:00 MYT (pelan Hobby; Authorization: Bearer CRON_SECRET).
  * Bagi setiap langganan: amaran ambang (ditangguh semasa waktu senyap), ringkasan pagi
  * dan amaran ramalan esok mengikut pilihan pengguna.
  *
