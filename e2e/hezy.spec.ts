@@ -743,9 +743,9 @@ test.describe("rutin amaran", () => {
     test.skip(!PUSH_PAUSED, "Hanya bila notifikasi dihentikan");
     await seedLocation(page);
     await page.goto("/tetapan");
-    await expect(
-      page.getByText("Notifikasi dihentikan buat sementara."),
-    ).toBeVisible();
+    const paused = page.getByTestId("push-paused");
+    await expect(paused).toContainText("Notifikasi");
+    await expect(paused).toContainText("Dihentikan buat sementara");
     await expect(
       page.getByRole("switch", { name: /Banner notifikasi/ }),
     ).toHaveCount(0);

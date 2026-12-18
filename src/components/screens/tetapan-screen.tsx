@@ -548,8 +548,7 @@ const noopSubscribe = () => () => {};
 
 const SUPPORT_HELP = {
   unconfigured: "Notifikasi belum tersedia.",
-  paused:
-    "Notifikasi dihentikan buat sementara. Buka Hezy untuk menyemak bacaan IPU terkini.",
+  paused: "Dihentikan buat sementara. Semak IPU terkini terus dalam Hezy.",
   unsupported: "Pelayar ini tidak menyokong notifikasi.",
   "ios-install":
     "Di iPhone atau iPad, pasang Hezy di skrin utama dahulu, kemudian buka Hezy dari ikon untuk menghidupkan notifikasi.",
@@ -640,6 +639,19 @@ function NotificationSections({ prefs }: { prefs: Prefs }) {
   let banner: React.ReactNode;
   if (support === null) {
     banner = <div className="min-h-15" />;
+  } else if (support === "paused") {
+    banner = (
+      <div
+        className="flex min-h-15 items-center gap-3 py-2"
+        data-testid="push-paused"
+      >
+        <IconBox icon={BellSlash} tone="bg-page text-muted" />
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] font-bold">{t("Notifikasi")}</p>
+          <p className="text-muted text-xs">{t(SUPPORT_HELP.paused)}</p>
+        </div>
+      </div>
+    );
   } else if (support !== "supported") {
     banner = (
       <div className="flex min-h-15 items-center gap-3 py-2">
