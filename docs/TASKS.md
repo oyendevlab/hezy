@@ -782,3 +782,11 @@ Selepas v0.8.14 di production (20:50), larian cron pertama (20:55) memindah 59 l
 3. ✅ Ujian: ETag lemah tidak menggagalkan tulisan (stor palsu)
 4. ✅ Deploy: indeks lama (20:55) dipadam 21:2x; v0.8.15 (PR #148) diaktifkan 19 Okt 02:40 dengan `vercel promote` (auto-aktif kembali `true`). Disahkan: cron `/api/push/check` `7,22,37,52 * * * *`; larian pertama memindah **60 langganan** (sama dengan fail lama), memproses 60, hantar 0, gagal 0, status ditulis (`/api/push/status`); dua tulisan bersyarat tanpa perubahan pada indeks sebenar (~48 KB) berjaya; tiada ralat dalam log; ikon `max-age=604800`, manifest 1 hari
 5. ⬜ Kemudian: padam fail lama `push/*.json` (60) selepas indeks stabil beberapa hari
+
+## Notifikasi dihentikan sementara (Dis 2026)
+
+Pelan Hobby Vercel: cron mesti harian (`/api/push/check` kini 23:00 UTC = 07:00 MYT) dan stor Blob `hezy-push` digantung kerana melebihi kuota (bacaan 403).
+
+1. ✅ Bendera `PUSH_PAUSED` (`src/lib/push-paused.ts`): Tetapan memaparkan "Notifikasi dihentikan buat sementara", togol langganan dan kad "Mahu diberitahu?" disorok, butang lonceng di Lokasi disorok
+2. ✅ `/api/push/check` (selepas semakan rahsia) memulangkan `{ paused: true }` tanpa menyentuh storan; `/api/push/subscribe` dan `/api/push/test` memulangkan 503
+3. ⬜ Hidupkan semula: pulihkan storan (kuota Blob atau pindah ke storan lain), tukar `PUSH_PAUSED` kepada `false`

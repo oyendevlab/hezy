@@ -559,6 +559,8 @@ const EN: Record<string, string> = {
   BAHASA: "LANGUAGE",
   AMARAN: "ALERTS",
   "Notifikasi belum tersedia.": "Notifications are not available yet.",
+  "Notifikasi dihentikan buat sementara. Buka Hezy untuk menyemak bacaan IPU terkini.":
+    "Notifications are paused for now. Open Hezy to check the latest API reading.",
   "Pelayar ini tidak menyokong notifikasi.":
     "This browser does not support notifications.",
   "Di iPhone atau iPad, pasang Hezy di skrin utama dahulu, kemudian buka Hezy dari ikon untuk menghidupkan amaran.":

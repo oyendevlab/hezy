@@ -548,6 +548,8 @@ const noopSubscribe = () => () => {};
 
 const SUPPORT_HELP = {
   unconfigured: "Notifikasi belum tersedia.",
+  paused:
+    "Notifikasi dihentikan buat sementara. Buka Hezy untuk menyemak bacaan IPU terkini.",
   unsupported: "Pelayar ini tidak menyokong notifikasi.",
   "ios-install":
     "Di iPhone atau iPad, pasang Hezy di skrin utama dahulu, kemudian buka Hezy dari ikon untuk menghidupkan notifikasi.",

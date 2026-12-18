@@ -1,5 +1,6 @@
 import type { Lang } from "./i18n";
 import { isAppleMobile } from "./install";
+import { PUSH_PAUSED } from "./push-paused";
 import type { SavedLocation } from "./prefs";
 import type { AlertThreshold, PushOptions } from "./push-validate";
 
@@ -16,9 +17,10 @@ const signature = (
   `${lang}|${threshold}|${JSON.stringify(options)}|${locations.map((l) => `${l.id}@${l.lat},${l.lon}`).join(";")}`;
 
 export type PushSupport =
-  "supported" | "unsupported" | "ios-install" | "unconfigured";
+  "supported" | "unsupported" | "ios-install" | "unconfigured" | "paused";
 
 export function pushSupport(): PushSupport {
+  if (PUSH_PAUSED) return "paused";
   if (!VAPID_PUBLIC_KEY) return "unconfigured";
   const ios = isAppleMobile();
   const standalone =

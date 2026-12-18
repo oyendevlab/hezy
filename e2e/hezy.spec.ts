@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
+import { PUSH_PAUSED } from "../src/lib/push-paused";
 import {
   KLANG,
   OFFICIAL_SHAH_ALAM,
@@ -195,8 +196,8 @@ test.describe("aliran utama", () => {
     page,
   }) => {
     test.skip(
-      !!process.env.E2E_BASE_URL,
-      "Kunci VAPID ujian hanya dalam binaan tempatan",
+      !!process.env.E2E_BASE_URL || PUSH_PAUSED,
+      "Kunci VAPID ujian hanya dalam binaan tempatan; dilangkau bila notifikasi dihentikan",
     );
     await seedLocation(page);
     await page.goto("/");
@@ -735,12 +736,35 @@ test.describe("pintasan dan lencana", () => {
 });
 
 test.describe("rutin amaran", () => {
+  test("notifikasi dihentikan: togol disorok dan mesej dipaparkan", async ({
+    page,
+    request,
+  }) => {
+    test.skip(!PUSH_PAUSED, "Hanya bila notifikasi dihentikan");
+    await seedLocation(page);
+    await page.goto("/tetapan");
+    await expect(
+      page.getByText("Notifikasi dihentikan buat sementara."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("switch", { name: /Banner notifikasi/ }),
+    ).toHaveCount(0);
+    const res = await request.post("/api/push/subscribe", { data: {} });
+    expect(res.status()).toBe(503);
+    // Kad "Mahu diberitahu?" di Utama juga tidak dipaparkan.
+    await page.goto("/");
+    await expect(
+      page.locator("h1[data-ipu-headline]").filter({ visible: true }),
+    ).toBeVisible();
+    await expect(page.getByTestId("alert-card")).toHaveCount(0);
+  });
+
   test("butang notifikasi ujian: dihantar, kemudian had kadar", async ({
     page,
   }) => {
     test.skip(
-      !!process.env.E2E_BASE_URL,
-      "Kunci VAPID ujian hanya dalam binaan tempatan",
+      !!process.env.E2E_BASE_URL || PUSH_PAUSED,
+      "Kunci VAPID ujian hanya dalam binaan tempatan; dilangkau bila notifikasi dihentikan",
     );
     await seedLocation(page);
     // Peranti sudah melanggan (langganan rekaan).
@@ -801,8 +825,8 @@ test.describe("rutin amaran", () => {
     page,
   }) => {
     test.skip(
-      !!process.env.E2E_BASE_URL,
-      "Kunci VAPID ujian hanya dalam binaan tempatan",
+      !!process.env.E2E_BASE_URL || PUSH_PAUSED,
+      "Kunci VAPID ujian hanya dalam binaan tempatan; dilangkau bila notifikasi dihentikan",
     );
     await seedLocation(page);
     // Peranti sudah melanggan (langganan rekaan): pilihan banner dipaparkan.
@@ -2285,7 +2309,7 @@ test.describe("API", () => {
         lon: 101.52,
       },
     });
-    expect(res.status()).toBe(400);
+    expect(res.status()).toBe(PUSH_PAUSED ? 503 : 400);
     const bad = await request.post("/api/push/unsubscribe", {
       data: { endpoint: 42 },
     });
@@ -2305,7 +2329,7 @@ test.describe("API", () => {
         lon: 101.52,
       },
     });
-    expect(res.status()).toBe(400);
+    expect(res.status()).toBe(PUSH_PAUSED ? 503 : 400);
     const cross = await request.post("/api/log", {
       headers: { origin: "https://jahat.example" },
       data: {},
