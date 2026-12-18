@@ -30,4 +30,21 @@ describe("translate", () => {
       "Teks baharu yang belum diterjemah",
     );
   });
+
+  it("menterjemah baris Tetapan: status sekolah dan notifikasi dihentikan", () => {
+    expect(translate("en", "Papar status sekolah")).toBe("Show school status");
+    expect(translate("en", "Sentiasa untuk profil Kanak-kanak")).not.toBe(
+      "Sentiasa untuk profil Kanak-kanak",
+    );
+    expect(translate("en", "Kad di Utama dan Trend")).not.toBe(
+      "Kad di Utama dan Trend",
+    );
+    expect(translate("en", "Notifikasi")).toBe("Notifications");
+    expect(
+      translate(
+        "en",
+        "Dihentikan buat sementara. Semak IPU terkini terus dalam Hezy.",
+      ),
+    ).toBe("Paused for now. Check the latest API reading in Hezy.");
+  });
 });

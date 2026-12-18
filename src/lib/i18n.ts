@@ -559,8 +559,9 @@ const EN: Record<string, string> = {
   BAHASA: "LANGUAGE",
   AMARAN: "ALERTS",
   "Notifikasi belum tersedia.": "Notifications are not available yet.",
-  "Notifikasi dihentikan buat sementara. Buka Hezy untuk menyemak bacaan IPU terkini.":
-    "Notifications are paused for now. Open Hezy to check the latest API reading.",
+  Notifikasi: "Notifications",
+  "Dihentikan buat sementara. Semak IPU terkini terus dalam Hezy.":
+    "Paused for now. Check the latest API reading in Hezy.",
   "Pelayar ini tidak menyokong notifikasi.":
     "This browser does not support notifications.",
   "Di iPhone atau iPad, pasang Hezy di skrin utama dahulu, kemudian buka Hezy dari ikon untuk menghidupkan amaran.":
@@ -828,6 +829,7 @@ const EN: Record<string, string> = {
     "Offline: the last reading is kept on your device",
   "Padam data?": "Clear data?",
   "Profil kesihatan: {profile}": "Health profile: {profile}",
+  "Papar status sekolah": "Show school status",
   "Sentiasa untuk profil Kanak-kanak": "Always on for the Children profile",
   "Kad di Utama dan Trend": "Card on Home and Trend",
   "Profil kesihatan": "Health profile",
